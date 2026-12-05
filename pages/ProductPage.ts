@@ -19,7 +19,7 @@ export class ProductPage {
 
     /** Reports whether product details are displayed. */
     async isProductDetailsDisplayed(productName: string): Promise<boolean> {
-        return await this.page.getByRole('heading', { name: productName, exact: true }).isVisible();
+        return await this.page.locator('#content h1').filter({ hasText: new RegExp(`^${productName}$`) }).isVisible();
     }
 
     /** Sets the quantity and adds the product to the cart. */

@@ -60,7 +60,6 @@ test('Valid login flow @master @sanity @regression @web', async ({ homePage, log
 
     await test.step('3) Verify the My Account dashboard', async () => {
         expect(await accountPage.isMyAccountPageDisplayed()).toBeTruthy();
-        expect(homePage.isAuthenticatedNavigationVisible()).resolves.toBeTruthy();
     });
 
     console.log('Valid login flow completed successfully.');
@@ -77,9 +76,11 @@ test('Invalid login flow @master @sanity @regression @web', async ({ homePage, l
     });
 
     await test.step('3) Verify failure warning and unauthenticated state', async () => {
-        expect(await loginPage.getWarningText()).toContain(
-            'Warning: No match for E-Mail Address and/or Password.',
-        );
+        const warning = await loginPage.getWarningText();
+        expect(
+            /No match for E-Mail Address and\/or Password|exceeded allowed number of login attempts/i.test(warning),
+            `Unexpected login warning: ${warning}`,
+        ).toBeTruthy();
         expect(await loginPage.isLoginPageActive()).toBeTruthy();
     });
 

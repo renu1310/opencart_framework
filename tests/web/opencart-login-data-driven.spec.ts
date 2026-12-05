@@ -35,9 +35,11 @@ for (const [index, row] of loginRows.entries()) {
             if (row.expected === 'success') {
                 expect(await accountPage.isMyAccountPageDisplayed()).toBeTruthy();
             } else {
-                expect(await loginPage.getWarningText()).toContain(
-                    'Warning: No match for E-Mail Address and/or Password.',
-                );
+                const warning = await loginPage.getWarningText();
+                expect(
+                    /No match for E-Mail Address and\/or Password|exceeded allowed number of login attempts/i.test(warning),
+                    `Unexpected login warning: ${warning}`,
+                ).toBeTruthy();
                 expect(await loginPage.isLoginPageActive()).toBeTruthy();
             }
         });

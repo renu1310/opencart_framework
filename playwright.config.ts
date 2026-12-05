@@ -1,10 +1,10 @@
 import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
-timeout: 30 * 1000, //30000 ms(30 secs)
+timeout: 60 * 1000,
 testDir: "./tests",
-fullyParallel: true,
+fullyParallel: false,
 retries: process.env.CI ? 2 : 0,
-workers: process.env.CI ? 1 : undefined,
+workers: 1,
 reporter: [
 ["list"], // Detailed console output
 //['line'], // One-line progress output

@@ -28,7 +28,8 @@ export class CartPage {
     /** Returns the selected quantity for a product. */
     async getProductQuantity(productName: string): Promise<string> {
         const row = this.cartTable.locator('tr').filter({ hasText: productName });
-        return await row.locator('input[name="quantity"]').inputValue();
+        await row.waitFor({ state: 'visible' });
+        return await row.locator('input[name*="quantity"]').first().inputValue();
     }
 
     /** Returns the product unit price shown in the cart. */

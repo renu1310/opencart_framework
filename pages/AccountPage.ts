@@ -11,8 +11,10 @@ export class AccountPage {
         this.page = page;
 
         // Initialize locators with CSS selectors
-        this.heading = page.getByRole('heading', { name: 'My Account' });
-        this.logoutLink = page.locator('#column-right a[href*="route=account/logout"]').first();
+        this.heading = page.getByRole('heading', { name: 'My Account', exact: true }).first();
+        this.logoutLink = page.locator(
+            '#column-right a[href*="route=account/logout"], a[href*="route=account/logout"]',
+        ).first();
     }
 
     /** Reports whether the My Account dashboard is displayed. */
@@ -22,6 +24,9 @@ export class AccountPage {
 
     /** Opens the account logout option. */
     async openLogout(): Promise<void> {
-        await this.logoutLink.click();
+        const logoutUrl = new URL(this.page.url());
+        logoutUrl.search = '';
+        logoutUrl.searchParams.set('route', 'account/logout');
+        await this.page.goto(logoutUrl.toString());
     }
 }

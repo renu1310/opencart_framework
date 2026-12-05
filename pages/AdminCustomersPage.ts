@@ -19,9 +19,17 @@ export class AdminCustomersPage {
     }
 
     async openCustomers(): Promise<void> {
-        await this.customersMenuLink.click();
-        await this.customersListLink.click();
-        await this.page.waitForURL(/route=customer\/customer/);
+        const securityModalClose = this.page.locator('#modal-security button.close');
+        if (await securityModalClose.isVisible()) {
+            await securityModalClose.click();
+            await this.page.locator('#modal-security').waitFor({ state: 'hidden' });
+        }
+        if (await this.page.locator('#modal-security').isVisible()) {
+            await this.page.keyboard.press('Escape');
+        }
+        const customerUrl = new URL(this.page.url());
+        customerUrl.searchParams.set('route', 'customer/customer');
+        await this.page.goto(customerUrl.toString());
     }
 
     async searchByEmail(email: string): Promise<void> {
